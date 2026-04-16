@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>shaboink.com — Premium Domain For Sale</title>
+    <meta
+      name="description"
+      content="shaboink.com is available for acquisition. A short, brandable, memorable .com domain — perfect for a startup, app, game, or creative brand."
+    />
+    <meta name="robots" content="index,follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="shaboink.com is for sale" />
+    <meta
+      property="og:description"
+      content="A short, brandable, memorable .com domain. Make an offer."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://shaboink.com" />
+
+    <!-- Favicon: inline SVG to avoid extra requests -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%AB%3C/text%3E%3C/svg%3E"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <!-- JSON-LD structured data so aggregators/marketplaces understand this is a domain sale -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "shaboink.com",
+        "description": "Premium brandable .com domain for sale",
+        "category": "Domain Name",
+        "offers": {
+          "@type": "Offer",
+          "availability": "https://schema.org/InStock",
+          "priceCurrency": "USD",
+          "url": "https://shaboink.com"
+        }
+      }
+    </script>
+  </head>
+
+  <body>
+    <main class="wrap">
+      <header class="top">
+        <span class="pill">FOR SALE</span>
+      </header>
+
+      <section class="hero">
+        <h1 class="domain">shaboink<span class="tld">.com</span></h1>
+        <p class="tagline">
+          A short, punchy, one-of-a-kind <strong>.com</strong> domain —
+          looking for the right owner.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#inquire">Make an offer</a>
+          <a class="btn btn-ghost" href="#why">Why this domain?</a>
+        </div>
+      </section>
+
+      <section id="why" class="grid">
+        <div class="card">
+          <h3>Short &amp; memorable</h3>
+          <p>
+            Eight letters, one word, impossible to forget. Says itself
+            out loud before you even finish typing it.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Premium .com</h3>
+          <p>
+            Still the most trusted TLD on the internet. Instant
+            credibility, no hyphens, no numbers, no weird extensions.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Brandable &amp; distinctive</h3>
+          <p>
+            Nonsense-word branding — think <em>Spotify</em>,
+            <em>Kodak</em>, <em>Roblox</em>. A blank canvas you can
+            own.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Zero baggage</h3>
+          <p>
+            Clean history, no prior use, no trademark conflicts. Ready
+            for a new brand to move in.
+          </p>
+        </div>
+      </section>
+
+      <section id="inquire" class="inquire">
+        <h2>Interested?</h2>
+        <p class="sub">
+          Serious inquiries only. The sale is handled through a neutral
+          escrow service — your payment is protected until the domain
+          is transferred to your registrar.
+        </p>
+
+        <a
+          class="btn btn-primary big"
+          id="contact-link"
+          href="#"
+          rel="noopener"
+        >
+          Contact the owner
+        </a>
+
+        <p class="fine">
+          Responses typically within 48 hours. All offers considered.
+        </p>
+      </section>
+
+      <footer class="foot">
+        <p>&copy; shaboink.com — listing page</p>
+      </footer>
+    </main>
+
+    <script>
+      // Lightly obfuscate the contact email so scrapers don't harvest it.
+      // Replace with your real address (reversed, no @).
+      (function () {
+        var reversed = "moc.kniobahs@olleh"; // hello@shaboink.com reversed
+        var email = reversed.split("").reverse().join("");
+        var subject = encodeURIComponent("Offer for shaboink.com");
+        var body = encodeURIComponent(
+          "Hi,\n\nI'm interested in acquiring shaboink.com.\n\nMy offer: $\nIntended use:\nTimeline:\n\nThanks!"
+        );
+        var link = document.getElementById("contact-link");
+        link.href =
+          "mailto:" + email + "?subject=" + subject + "&body=" + body;
+        link.textContent = "Email " + email;
+      })();
+    </script>
+  </body>
+</html>
