@@ -1,6 +1,7 @@
 # shaboink.com — domain sale landing page
 
 Static, zero-dependency landing page for selling **shaboink.com**.
+Domain is registered at **Namecheap**.
 
 ## Project structure
 
@@ -16,127 +17,172 @@ shaboink/
 No build step. No framework. Pure HTML + CSS + a tiny inline JS that
 obfuscates the contact email.
 
+---
+
 ## Before deploying — edit these
 
 1. **Your email address.** Open `index.html`, find the `reversed`
    variable at the bottom, and replace it with your real email
-   reversed, no `@`. Example: if your email is `me@example.com`, the
-   reversed value is `"moc.elpmaxe@em"`.
+   reversed. Example: if your email is `me@example.com`, the reversed
+   value is `"moc.elpmaxe@em"`.
 2. **Open Graph URL.** The `og:url` meta tag points at
-   `https://shaboink.com`. Leave it if you're deploying to that
-   domain; change otherwise.
+   `https://shaboink.com`. Leave it as-is once deployed to that domain.
 
-## Deploying
+---
 
-Any static host works. Three good options, easiest first:
+## Deploying — Namecheap DNS setup
 
-### Cloudflare Pages (recommended — free, fast, your domain likely already at Cloudflare)
+The domain lives at Namecheap. You need to point DNS at your chosen
+host. All options below work with Namecheap's default nameservers — no
+need to change nameservers unless you go the Cloudflare route.
 
-1. Push this repo to GitHub.
-2. In Cloudflare dashboard → Pages → Create → connect GitHub repo.
-3. **Build command:** leave empty. **Output directory:** `/`.
-4. Attach the custom domain `shaboink.com` under the Pages project's
-   "Custom domains" tab. Cloudflare handles TLS automatically.
+### Option A — Cloudflare Pages (recommended: free, global CDN, automatic TLS)
 
-### Vercel
+Cloudflare requires you to delegate DNS to them first:
 
-1. `npm i -g vercel && vercel` from this directory.
-2. Add the custom domain in the Vercel dashboard.
+1. Create a free Cloudflare account at [dash.cloudflare.com](https://dash.cloudflare.com).
+2. Add the site (`shaboink.com`) → Cloudflare gives you two nameservers,
+   e.g. `ada.ns.cloudflare.com` and `bob.ns.cloudflare.com`.
+3. In **Namecheap → Domain List → Manage → Nameservers**, switch to
+   "Custom DNS" and paste those two nameservers. Propagation: up to 24h,
+   usually under 1h.
+4. Back in Cloudflare: push this repo to GitHub → Pages → Create project
+   → connect the GitHub repo → **Build command:** empty, **Output:** `/`.
+5. Under the Pages project → Custom domains → add `shaboink.com` and
+   `www.shaboink.com`. Cloudflare handles TLS automatically.
 
-### Netlify
+### Option B — Vercel (simple, great DX)
 
-1. Drag-and-drop this folder onto `app.netlify.com/drop`.
-2. Add the custom domain in the Netlify dashboard.
+Keep Namecheap's default nameservers. Just add two DNS records in
+**Namecheap → Advanced DNS**:
 
-### GitHub Pages
+| Type  | Host | Value                  | TTL  |
+|-------|------|------------------------|------|
+| A     | @    | `76.76.21.21`          | Auto |
+| CNAME | www  | `cname.vercel-dns.com` | Auto |
 
-1. Push to GitHub, Settings → Pages → deploy from branch (`main`, `/`).
-2. Add a `CNAME` file with the content `shaboink.com`, and configure
-   DNS.
+Then:
+1. Deploy via `npx vercel` (or connect GitHub repo in Vercel dashboard).
+2. Vercel dashboard → Domains → add `shaboink.com`. It auto-provisions TLS.
 
-## Selling the domain — how it actually works
+### Option C — Netlify (drag-and-drop option)
 
-A sale has three parts: **valuation → listing → transfer**.
+Keep Namecheap's default nameservers. Add these DNS records in
+**Namecheap → Advanced DNS**:
 
-### 1. Valuation
+| Type  | Host | Value                        | TTL  |
+|-------|------|------------------------------|------|
+| A     | @    | `75.2.60.5`                  | Auto |
+| CNAME | www  | `your-site.netlify.app`      | Auto |
 
-Get a rough ballpark from automated appraisers (they disagree, so use
-several):
+1. Drag-and-drop the `shaboink/` folder at `app.netlify.com/drop`.
+2. Netlify dashboard → Domain settings → add custom domain `shaboink.com`.
 
-- [HumbleWorth](https://humbleworth.com) — free, modern, reasonable.
-- [Estibot](https://www.estibot.com) — the industry classic.
-- [GoDaddy Domain Appraisal](https://www.godaddy.com/domain-value-appraisal).
+### Option D — GitHub Pages (free, minimal)
 
-Automated appraisals are noisy — the real price is what a buyer will
-pay. See rough market context in the section below.
+1. Push to GitHub. Settings → Pages → deploy from branch `main`, folder `/`.
+2. Add a `CNAME` file to the repo root containing just: `shaboink.com`
+3. In **Namecheap → Advanced DNS**, add:
 
-### 2. Listing
+| Type  | Host | Value                       | TTL  |
+|-------|------|-----------------------------|------|
+| A     | @    | `185.199.108.153`           | Auto |
+| A     | @    | `185.199.109.153`           | Auto |
+| A     | @    | `185.199.110.153`           | Auto |
+| A     | @    | `185.199.111.153`           | Auto |
+| CNAME | www  | `your-username.github.io`   | Auto |
 
-Options, in order of effort:
+---
 
-- **Passive — point the domain's DNS at this landing page.** Inbound
-  traffic / email from interested buyers. Slowest but highest margin
-  (no marketplace cut).
-- **Marketplace listing — recommended in addition to a landing page.**
-  Free listings on:
-  - [Afternic](https://www.afternic.com) (owned by GoDaddy — largest
-    reach).
-  - [Dan.com](https://dan.com) (now merged into Afternic).
-  - [Sedo](https://sedo.com).
-  - You can list on all three simultaneously. They take ~15–20%
-    commission on sale.
-- **Active outreach.** Identify businesses or startups whose name
-  matches, email them. Higher sale prices but much more work.
+## Selling — transfer process from Namecheap
 
-### 3. Transfer
+When a buyer is ready and funds are in escrow, the transfer works like this:
 
-Never accept payment directly. Always use escrow:
+### If the buyer is also on Namecheap (fastest — minutes)
 
-- **[Escrow.com](https://escrow.com)** — the standard. Buyer pays
-  Escrow, you push the domain, Escrow releases funds. Fees ~3.25% for
-  domains.
-- Sedo / Afternic have their **own escrow built in** if you sell
-  through them — you don't need Escrow.com separately.
+1. Namecheap dashboard → Domain List → **Manage** → scroll to "Sharing &
+   Transfer" → **Push Domain**.
+2. Enter the buyer's Namecheap username. The domain moves instantly.
+3. Escrow.com (or the marketplace's built-in escrow) releases funds to you.
 
-Mechanically, the transfer is one of:
+### If the buyer is at a different registrar (5–7 business days)
 
-- **Push at the same registrar** (fastest — both parties have an
-  account at e.g. GoDaddy/Namecheap, you push the domain to their
-  account, ~minutes).
-- **Transfer out to a different registrar** (unlock the domain, get
-  the auth/EPP code, buyer initiates a transfer, ~5–7 days).
+1. **Disable privacy protection (WhoisGuard):** Namecheap → Domain List →
+   Manage → the WhoisGuard toggle. Must be OFF before transfer.
+2. **Unlock the domain:** Domain List → Manage → "Domain Lock" → set to OFF.
+3. **Get the EPP/Auth code:** Domain List → Manage → "Auth Code" button.
+   Namecheap emails it to you. Share it with the buyer (or give it to
+   Escrow.com — they coordinate).
+4. Buyer initiates the transfer at their registrar using the auth code.
+5. Namecheap sends you an approval email — confirm it to speed up the
+   transfer (otherwise it auto-approves after 5 days).
+6. Transfer completes → Escrow releases payment.
 
-Escrow coordinates whichever route applies.
+> **Never share the auth code before escrow is funded.** The auth code
+> is the key to the domain. Escrow.com coordinates the handoff safely.
 
-## Market value — rough context
+### Escrow options
 
-Public sales data (from NameBio, DNJournal) for comparable
-**8-letter, one-word, made-up/brandable .com** domains:
+- **[Escrow.com](https://escrow.com)** — ~3.25% fee, industry standard.
+  Use this for any direct sale (buyer found via your landing page or cold
+  outreach).
+- **[Afternic](https://afternic.com) / [Sedo](https://sedo.com)** — if
+  listed on a marketplace, they have built-in escrow. No separate setup.
+- **Namecheap Marketplace** — you can list directly from your Namecheap
+  account (Domain List → Manage → List for Sale). Lower reach than
+  Afternic/Sedo but zero friction since you're already there.
 
-- **Typical passive sale range:** ~$500 – $3,000.
-- **With active marketing to the right buyer:** ~$2,000 – $10,000+.
-- **Outlier sales** happen when a funded startup needs exactly that
-  name — those can exceed $10k, but they're lottery tickets, not
-  expectations.
+---
 
-What drives `shaboink.com` specifically:
+## Selling strategy — targeting a founder buyer
 
-- **Plus:** one word, .com, pronounceable, memorable, no numbers, no
-  hyphens, no trademark issues, phonetically distinctive.
-- **Minus:** no pre-existing SEO or traffic, no obvious commercial
-  vertical it slots into (it's brandable, not descriptive), slightly
-  goofy — could be a positive or negative depending on buyer.
+The current asking price on the landing page is **$25,000 minimum**.
+This is intentional: it signals seriousness and filters low-ballers.
+Your actual target with the right motivated buyer is $35k–$75k+.
 
-**Reasonable starting ask:** $2,500–$5,000, with a "make an offer"
-posture. You can always come down; it's much harder to come up. Don't
-accept the first lowball ($100–$300) — those are professional domain
-flippers hoping you don't know what you have.
+### Where to find the right buyer
 
-**Important caveats:**
+- YC company directories (batches are public at yclombinator.com/companies)
+- Twitter/X: founders tweeting about naming, rebranding, or launching
+- Crunchbase / LinkedIn: recently seed-funded ($1M–$5M) consumer-facing
+  startups with weak or generic domain names
+- ProductHunt: newly launched apps, especially gaming, AI, or social
 
-- These numbers are directional, based on general market norms, not a
-  formal appraisal. Get real appraisals before listing.
-- Brandable-domain sales are **slow** — expect months to years, not
-  days. This is normal.
-- Domain renewal fees (~$10/yr) are a rounding error against a
-  potential 4-figure sale — keep it renewed.
+### Cold outreach template
+
+> Hey [name] — I own shaboink.com and have been following [Company].
+> It's a clean one-word .com with no prior use or trademark conflicts.
+> If you're ever revisiting your brand, happy to share details. No
+> pressure.
+
+Short, personal, no price in the first message. Only share acquisition
+details if they respond.
+
+### Negotiation notes
+
+- Never drop more than 20% in the first round — signals the floor is fake.
+- "We have other parties reviewing" is a legitimate response even if you
+  don't (it buys you time and creates urgency).
+- If a broker approach interests you: **MediaOptions**, **DomainAgents**,
+  and **GoDaddy Broker** actively pitch on your behalf for 15–20% commission.
+
+---
+
+## Market context
+
+Automated appraisals for reference (use several — they disagree):
+
+- [HumbleWorth](https://humbleworth.com)
+- [Estibot](https://www.estibot.com)
+- [GoDaddy Domain Appraisal](https://www.godaddy.com/domain-value-appraisal)
+
+Comparable brandable one-word .com sales (NameBio / DNJournal data):
+
+| Scenario | Range |
+|---|---|
+| Passive marketplace listing | $500 – $5,000 |
+| Active marketing, right buyer | $10,000 – $50,000 |
+| Motivated funded startup | $50,000+ |
+
+Brandable domain sales are **slow by nature** — months to years is normal.
+At ~$10/yr renewal, keeping it registered while you wait is a non-issue.
