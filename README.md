@@ -1,6 +1,6 @@
-# shaboink.com — domain sale landing page
+# shaboinkapp.com — domain sale landing page
 
-Static, zero-dependency landing page for selling **shaboink.com**.
+Static, zero-dependency landing page for selling **shaboinkapp.com**.
 Domain is registered at **Namecheap**.
 
 ## Project structure
@@ -26,7 +26,7 @@ obfuscates the contact email.
    reversed. Example: if your email is `me@example.com`, the reversed
    value is `"moc.elpmaxe@em"`.
 2. **Open Graph URL.** The `og:url` meta tag points at
-   `https://shaboink.com`. Leave it as-is once deployed to that domain.
+   `https://shaboinkapp.com`. Leave it as-is once deployed to that domain.
 
 ---
 
@@ -41,15 +41,15 @@ need to change nameservers unless you go the Cloudflare route.
 Cloudflare requires you to delegate DNS to them first:
 
 1. Create a free Cloudflare account at [dash.cloudflare.com](https://dash.cloudflare.com).
-2. Add the site (`shaboink.com`) → Cloudflare gives you two nameservers,
+2. Add the site (`shaboinkapp.com`) → Cloudflare gives you two nameservers,
    e.g. `ada.ns.cloudflare.com` and `bob.ns.cloudflare.com`.
 3. In **Namecheap → Domain List → Manage → Nameservers**, switch to
    "Custom DNS" and paste those two nameservers. Propagation: up to 24h,
    usually under 1h.
 4. Back in Cloudflare: push this repo to GitHub → Pages → Create project
    → connect the GitHub repo → **Build command:** empty, **Output:** `/`.
-5. Under the Pages project → Custom domains → add `shaboink.com` and
-   `www.shaboink.com`. Cloudflare handles TLS automatically.
+5. Under the Pages project → Custom domains → add `shaboinkapp.com` and
+   `www.shaboinkapp.com`. Cloudflare handles TLS automatically.
 
 ### Option B — Vercel (simple, great DX)
 
@@ -63,7 +63,7 @@ Keep Namecheap's default nameservers. Just add two DNS records in
 
 Then:
 1. Deploy via `npx vercel` (or connect GitHub repo in Vercel dashboard).
-2. Vercel dashboard → Domains → add `shaboink.com`. It auto-provisions TLS.
+2. Vercel dashboard → Domains → add `shaboinkapp.com`. It auto-provisions TLS.
 
 ### Option C — Netlify (drag-and-drop option)
 
@@ -76,12 +76,12 @@ Keep Namecheap's default nameservers. Add these DNS records in
 | CNAME | www  | `your-site.netlify.app`      | Auto |
 
 1. Drag-and-drop the `shaboink/` folder at `app.netlify.com/drop`.
-2. Netlify dashboard → Domain settings → add custom domain `shaboink.com`.
+2. Netlify dashboard → Domain settings → add custom domain `shaboinkapp.com`.
 
 ### Option D — GitHub Pages (free, minimal)
 
 1. Push to GitHub. Settings → Pages → deploy from branch `main`, folder `/`.
-2. Add a `CNAME` file to the repo root containing just: `shaboink.com`
+2. Add a `CNAME` file to the repo root containing just: `shaboinkapp.com`
 3. In **Namecheap → Advanced DNS**, add:
 
 | Type  | Host | Value                       | TTL  |
@@ -150,7 +150,7 @@ Your actual target with the right motivated buyer is $35k–$75k+.
 
 ### Cold outreach template
 
-> Hey [name] — I own shaboink.com and have been following [Company].
+> Hey [name] — I own shaboinkapp.com and have been following [Company].
 > It's a clean one-word .com with no prior use or trademark conflicts.
 > If you're ever revisiting your brand, happy to share details. No
 > pressure.
